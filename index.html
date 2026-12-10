@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Ethos Zênite Integration — Inteligência Artificial Ética e Estratégia Digital. IA, automação e gestão inteligente para pequenos negócios. Site institucional em ethoszenite.com.br." />
+<link rel="icon" href="data:," />
+<title>Ethos Zênite Integration — IA Ética e Estratégia Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bordo:#5B1838; --vinho:#351124; --rosa:#B76E87; --lilas:#A78BCB; --lavanda:#D8C9E8;
+    --gelo:#F7F4F8; --grafite:#24212A;
+    --bg:#F7F4F8; --surface:#FFFFFF; --surface2:#F1EAF4; --ink:#24212A; --ink2:#4c4653; --line:#E3D8E8;
+    --header-bg:#351124; --header-ink:#F7F4F8;
+    --wa:#1d9e57; --wa-dark:#146c3c;
+    --radius:16px; --radius-s:10px;
+    --shadow:0 10px 30px rgba(53,17,36,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1d1620; --surface:#2a2230; --surface2:#332838; --ink:#F7F4F8; --ink2:#cfc4da; --line:#463650;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  h1,h2,h3,h4{font-family:"Sora","Space Grotesk",sans-serif;line-height:1.18;margin:0;color:var(--ink)}
+  .display{font-family:"Space Grotesk","Sora",sans-serif}
+  .serif-i{font-family:"Playfair Display",serif;font-style:italic}
+  p{margin:0}
+  a{color:var(--bordo)}
+  @media (prefers-color-scheme: dark){ a{color:var(--lilas)} }
+  button,[role="button"],select,summary,input,textarea{font-family:inherit}
+  button,a.btn,.navlink{min-height:44px}
+  :focus-visible{outline:3px solid var(--lilas);outline-offset:2px;border-radius:6px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Header ---------- */
+  header.site{position:sticky;top:0;z-index:60;background:var(--header-bg);color:var(--header-ink);box-shadow:0 4px 18px rgba(0,0,0,.25)}
+  .header-in{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--header-ink);min-height:44px}
+  .brand .mark{flex:none;width:44px;height:44px}
+  .brand .bname{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.02rem;letter-spacing:.02em;line-height:1.1}
+  .brand .bsub{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lavanda)}
+  nav.main{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+  .navlink{background:none;border:0;color:#EFE7F2;cursor:pointer;font-size:.86rem;font-weight:500;padding:10px 10px;border-radius:8px;text-decoration:none;display:inline-flex;align-items:center}
+  .navlink:hover{background:rgba(216,201,232,.14)}
+  .navlink[aria-current="page"]{background:var(--bordo);color:#fff}
+  .burger{display:none;margin-left:auto;background:none;border:1px solid rgba(216,201,232,.4);color:#fff;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600;font-size:.9rem;align-items:center;gap:8px}
+  @media (max-width:920px){
+    nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:var(--vinho);flex-direction:column;padding:10px 16px 16px;gap:2px;box-shadow:0 18px 30px rgba(0,0,0,.35)}
+    nav.main.open{display:flex}
+    .navlink{width:100%;padding:12px}
+    .burger{display:inline-flex}
+    header.site{position:sticky}
+    .header-in{position:relative}
+  }
+
+  /* ---------- Pages ---------- */
+  .page{display:none}
+  .page.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){ .page.active{animation:none} html{scroll-behavior:auto} }
+
+  /* ---------- Hero ---------- */
+  .hero{background:linear-gradient(135deg,var(--vinho) 0%,var(--bordo) 62%,#6d2145 100%);color:#F7F4F8;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(216,201,232,.16) 1px,transparent 1.4px);background-size:26px 26px;pointer-events:none}
+  .hero-in{position:relative;z-index:1;padding-top:64px;padding-bottom:56px;max-width:760px}
+  .hero h1{color:#fff;font-size:clamp(1.9rem,5vw,3rem);font-weight:800}
+  .hero h1 .accent{color:var(--lavanda)}
+  .hero .lead{margin-top:18px;font-size:1.08rem;color:#EFE4F3;max-width:620px}
+  .hero .serif-i{color:var(--lavanda);font-size:1.05rem;display:block;margin-bottom:14px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;padding:12px 20px;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .12s ease,background .12s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--bordo);color:#fff}
+  .btn-primary:hover{background:#6d2145}
+  .btn-light{background:#fff;color:var(--bordo)}
+  .btn-light:hover{background:var(--lavanda)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--rosa)}
+  .hero .btn-ghost,.band .btn-ghost{color:#fff;border-color:rgba(247,244,248,.45)}
+  .band .btn-ghost:hover{border-color:var(--lavanda);color:var(--lavanda)}
+  .btn-wa{background:var(--wa);color:#fff}
+  .btn-wa:hover{background:var(--wa-dark)}
+  .btn[disabled]{background:var(--surface2);color:var(--ink2);border:1px dashed var(--line);cursor:not-allowed}
+  .btn svg{flex:none}
+  .tag-soon{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--surface2);color:var(--ink2);border:1px dashed var(--rosa);border-radius:999px;padding:4px 10px}
+
+  /* ---------- Sections ---------- */
+  section.block{padding:52px 0 8px}
+  .sec-head{max-width:720px;margin-bottom:26px}
+  .sec-head h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:700}
+  .sec-head p{margin-top:10px;color:var(--ink2)}
+  .page-hero{padding:46px 0 6px}
+  .page-hero h1{font-size:clamp(1.7rem,4.4vw,2.5rem);font-weight:800}
+  .page-hero p{margin-top:12px;color:var(--ink2);max-width:720px;font-size:1.03rem}
+
+  .grid{display:grid;gap:18px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:860px){ .g3,.g2{grid-template-columns:1fr} }
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .card h3{font-size:1.08rem;margin-bottom:8px}
+  .card p,.card li{color:var(--ink2);font-size:.95rem}
+  .card ul{margin:10px 0 0;padding-left:18px}
+  .card li{margin:4px 0}
+  .icon-box{width:46px;height:46px;border-radius:12px;background:var(--surface2);display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:var(--bordo)}
+  @media (prefers-color-scheme: dark){ .icon-box{color:var(--lilas)} }
+
+  .split{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+  @media (max-width:860px){ .split{grid-template-columns:1fr} }
+
+  .band{background:var(--vinho);color:#F7F4F8;border-radius:20px;padding:34px 28px;margin:44px 0 8px}
+  .band h2{color:#fff}
+  .band p{color:#E7DAEE;margin-top:10px;max-width:640px}
+
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .pill{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:500;color:var(--ink)}
+
+  .status{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:5px 12px}
+  .status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+  .st-pilot{background:#F6E3EC;color:#8c2450}
+  .st-dev{background:#EAE2F6;color:#5b4390}
+  .st-open{background:#DFF3E7;color:#146c3c}
+  @media (prefers-color-scheme: dark){ .st-pilot{background:#47203a;color:#f0b9d2}.st-dev{background:#3a2d55;color:#cdbcf0}.st-open{background:#173d29;color:#9fe3bc} }
+
+  .price{font-family:"Space Grotesk",sans-serif;font-size:2rem;font-weight:700;color:var(--bordo)}
+  @media (prefers-color-scheme: dark){ .price{color:var(--lavanda)} }
+  .price small{font-size:.85rem;font-weight:500;color:var(--ink2);font-family:"Inter",sans-serif}
+
+  table.terms{width:100%;border-collapse:collapse;font-size:.92rem}
+  table.terms th,table.terms td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.terms th{font-family:"Sora",sans-serif;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);width:38%}
+  @media (max-width:640px){ table.terms th,table.terms td{display:block;width:100%;border-bottom:0;padding:6px 0} table.terms tr{display:block;border-bottom:1px solid var(--line);padding:8px 0} }
+
+  .steps{display:grid;gap:0}
+  .step{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:0}
+  .step .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--bordo);color:#fff;font-family:"Space Grotesk",sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .step h3{font-size:1rem}
+  .step p{color:var(--ink2);font-size:.94rem;margin-top:3px}
+
+  details.faq{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-s);margin-bottom:10px}
+  details.faq summary{cursor:pointer;padding:16px 18px;font-weight:600;font-family:"Sora",sans-serif;font-size:.97rem;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";font-size:1.3rem;color:var(--rosa);font-weight:400}
+  details.faq[open ] summary::after{content:"–"}
+  details.faq .faq-body{padding:0 18px 18px;color:var(--ink2);font-size:.94rem}
+
+  article.post{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  article.post h3{font-size:1.2rem}
+  .post-meta{font-size:.8rem;color:var(--ink2);margin:6px 0 12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .cat{font-weight:700;color:var(--bordo);text-transform:uppercase;letter-spacing:.05em;font-size:.72rem}
+  @media (prefers-color-scheme: dark){ .cat{color:var(--lilas)} }
+  .post-full{display:none;margin-top:14px;border-top:1px solid var(--line);padding-top:16px}
+  .post-full.open{display:block}
+  .post-full p{margin-bottom:12px;color:var(--ink2);font-size:.96rem}
+  .post-full h4{margin:16px 0 6px;font-size:1rem}
+  .post-full ul{color:var(--ink2);font-size:.96rem;padding-left:18px;margin:6px 0 12px}
+
+  form.contact{display:grid;gap:14px}
+  label.f{display:grid;gap:6px;font-weight:600;font-size:.9rem}
+  input[type="text"],input[type="tel"],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:48px}
+  textarea{min-height:110px;resize:vertical}
+  .form-note{font-size:.85rem;color:var(--ink2)}
+
+  .legal h2{font-size:1.25rem;margin:30px 0 10px}
+  .legal h2:first-child{margin-top:6px}
+  .legal p,.legal li{color:var(--ink2);font-size:.96rem;margin-bottom:10px}
+  .legal ul{padding-left:20px}
+
+  .notice{border:1px solid var(--lilas);background:var(--surface2);border-radius:var(--radius-s);padding:16px 18px;font-size:.93rem;color:var(--ink)}
+  .notice strong{color:var(--bordo)}
+  @media (prefers-color-scheme: dark){ .notice strong{color:var(--lavanda)} }
+
+  footer.site{margin-top:64px;background:var(--vinho);color:#EFE7F2}
+  .foot-in{padding:40px 0 30px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+  @media (max-width:860px){ .foot-in{grid-template-columns:1fr} }
+  footer.site h4{color:#fff;font-size:.95rem;margin-bottom:12px}
+  footer.site a{color:#EFE7F2;text-decoration:none;display:block;padding:6px 0;font-size:.92rem;min-height:36px}
+  footer.site a:hover{color:var(--lavanda)}
+  footer.site p{font-size:.9rem;color:#D9C9E4}
+  .foot-base{border-top:1px solid rgba(216,201,232,.25);padding:16px 0 22px;font-size:.82rem;color:#CBB9DC;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--grafite);color:#fff;padding:14px 20px;border-radius:12px;font-size:.92rem;box-shadow:0 14px 34px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:100;max-width:min(92vw,480px);text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .mt{margin-top:16px}.mt-lg{margin-top:28px}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="#" data-nav="inicio" aria-label="Ethos Zênite Integration — página inicial">
+      <svg class="mark" viewBox="0 0 48 48" role="img" aria-label="Monograma EZ orbital"><circle cx="24" cy="24" r="21" fill="none" stroke="#A78BCB" stroke-width="1.6" stroke-dasharray="4 5" transform="rotate(-18 24 24)"/><text x="24" y="30" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="15" fill="#F7F4F8">EZ</text><circle cx="41" cy="13" r="2.6" fill="#B76E87"/></svg>
+      <span><span class="bname">Ethos Zênite</span><br /><span class="bsub">Integration</span></span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainnav">Menu
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="main" id="mainnav" aria-label="Navegação principal">
+      <button class="navlink" data-nav="inicio">Início</button>
+      <button class="navlink" data-nav="sobre">Sobre</button>
+      <button class="navlink" data-nav="solucoes">Soluções</button>
+      <button class="navlink" data-nav="ia">Inteligência Artificial</button>
+      <button class="navlink" data-nav="automacao">Automação</button>
+      <button class="navlink" data-nav="produtos">Produtos</button>
+      <button class="navlink" data-nav="blog">Blog</button>
+      <button class="navlink" data-nav="ebooks">E-books</button>
+      <button class="navlink" data-nav="contato">Contato</button>
+    </nav>
+  </div>
+</header>
+
+<main id="app">
+
+<!-- ==================== INÍCIO ==================== -->
+<div class="page" id="page-inicio">
+  <div class="hero">
+    <div class="wrap hero-in">
+      <span class="serif-i">inteligência humana, tecnologia e ética — integradas</span>
+      <h1>IA e automação para pequenos negócios, <span class="accent">com estratégia e sem complicação.</span></h1>
+      <p class="lead">A Ethos Zênite Integration ajuda pequenos negócios a organizar caixa, contas e decisões em um só lugar — com inteligência artificial aplicada, automação de processos e gestão inteligente.</p>
+      <div class="cta-row">
+        <button class="btn btn-light" data-nav="solucoes">Conhecer as soluções</button>
+        <a class="btn btn-wa" href="https://wa.me/5513991008989?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ethos%20Z%C3%AAnite%20e%20quero%20saber%20mais." target="_blank" rel="noopener">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+          Falar no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="block">
+      <div class="sec-head">
+        <h2>O que a Ethos faz</h2>
+        <p>Trabalhamos em três frentes que se complementam. Nenhuma delas é vendida como milagre: primeiro entendemos o problema real do negócio, depois aplicamos a tecnologia que faz sentido para ele.</p>
+      </div>
+      <div class="grid g3">
+        <div class="card">
+          <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7 7.5l3.2 8M17 7.5l-3.2 8M7.2 6h9.6"/></svg></div>
+          <h3>Inteligência Artificial aplicada</h3>
+          <p>IA usada com critério em tarefas reais: organização de informações, apoio ao atendimento, produção de conteúdo e análise de dados do dia a dia — sempre com supervisão humana.</p>
+          <p class="mt"><button class="btn btn-ghost" data-nav="ia">Ver a página de IA</button></p>
+        </div>
+        <div class="card">
+          <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></div>
+          <h3>Automação empresarial</h3>
+          <p>Processos administrativos repetitivos — lançamentos, lembretes, cadastros, controles — organizados e automatizados na medida certa, sem trocar tudo o que já funciona.</p>
+          <p class="mt"><button class="btn btn-ghost" data-nav="automacao">Ver automação</button></p>
+        </div>
+        <div class="card">
+          <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+          <h3>Gestão inteligente</h3>
+          <p>Caixa, contas a pagar e a receber e decisões reunidos em uma visão simples, para o dono do negócio enxergar a semana e o mês sem depender de memória ou de papéis soltos.</p>
+          <p class="mt"><button class="btn btn-ghost" data-nav="produtos">Conhecer o produto</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="split">
+        <div>
+          <div class="sec-head">
+            <h2>Produto inicial: Zênite Gestão Inteligente</h2>
+            <p>Nosso primeiro produto é uma ferramenta de organização administrativa e financeira operacional para pequenos negócios que ainda fazem controles manualmente. Ele está em <strong>fase piloto de validação</strong>: o preço do piloto é R$ 497, mas a venda ainda não está aberta ao público — as primeiras implantações acontecem sob consulta, para garantir a qualidade da entrega.</p>
+          </div>
+          <span class="status st-pilot">Piloto — em validação</span>
+          <div class="pill-row">
+            <span class="pill">Contas a pagar e a receber</span>
+            <span class="pill">Visão de vencimentos de 7 dias</span>
+            <span class="pill">Saldo do mês</span>
+            <span class="pill">Treinamento incluído</span>
+          </div>
+          <div class="cta-row">
+            <button class="btn btn-primary" data-nav="produtos">Ver detalhes e termos do piloto</button>
+            <a class="btn btn-ghost" href="https://wa.me/5513991008989?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20piloto%20do%20Z%C3%AAnite%20Gest%C3%A3o%20Inteligente." target="_blank" rel="noopener">Consultar disponibilidade</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Como trabalhamos</h3>
+          <div class="steps">
+            <div class="step"><span class="n">1</span><div><h3>Diagnóstico</h3><p>Entendemos a rotina e o problema antes de propor qualquer ferramenta.</p></div></div>
+            <div class="step"><span class="n">2</span><div><h3>Organização</h3><p>Estruturamos informações, categorias e processos do jeito que o negócio funciona.</p></div></div>
+            <div class="step"><span class="n">3</span><div><h3>Aplicação</h3><p>Implantamos a solução combinada, com treinamento para quem vai usar.</p></div></div>
+            <div class="step"><span class="n">4</span><div><h3>Acompanhamento (AMA)</h3><p>7 dias corridos de acompanhamento, mensuração e ajustes dentro do escopo, encerrando no 7º dia.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head">
+        <h2>Do blog Ethos</h2>
+        <p>Conteúdo direto sobre IA, gestão e automação — sem promessas exageradas e sem dados inventados.</p>
+      </div>
+      <div class="grid g3">
+        <div class="card"><p class="cat">Inteligência Artificial</p><h3>IA para pequenos negócios: por onde começar sem gastar nada</h3><p>Um roteiro sóbrio para testar IA em tarefas reais antes de pagar por qualquer ferramenta.</p><p class="mt"><button class="btn btn-ghost" data-goto-post="post-ia-comecar">Ler artigo</button></p></div>
+        <div class="card"><p class="cat">Gestão Inteligente</p><h3>Contas a pagar e a receber: o problema não é a planilha, é a visão</h3><p>Por que negócios pequenos se perdem mesmo “anotando tudo” — e o que muda com uma visão de 7 dias.</p><p class="mt"><button class="btn btn-ghost" data-goto-post="post-contas">Ler artigo</button></p></div>
+        <div class="card"><p class="cat">Automação</p><h3>Automatizar não é trocar tudo: comece pelo processo que mais se repete</h3><p>Como escolher o primeiro processo para automatizar sem parar a operação.</p><p class="mt"><button class="btn btn-ghost" data-goto-post="post-automacao">Ler artigo</button></p></div>
+      </div>
+    </section>
+
+    <div class="band">
+      <h2>Quer organizar o seu negócio com tecnologia?</h2>
+      <p>Converse com a Ethos pelo WhatsApp comercial. Respondemos em dias úteis, das 9h às 18h. Sem compromisso e sem promessa de resultado garantido: primeiro entendemos o seu caso.</p>
+      <div class="cta-row">
+        <a class="btn btn-wa" href="https://wa.me/5513991008989?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Chamar no WhatsApp — (13) 99100-8989</a>
+        <button class="btn btn-ghost" data-nav="contato">Outras formas de contato</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SOBRE ==================== -->
+<div class="page" id="page-sobre">
+  <div class="wrap">
+    <div class="page-hero">
+      <h1>Sobre a Ethos</h1>
+      <p>A Ethos Zênite Integration é uma empresa de tecnologia em estruturação, com posicionamento em <strong>Inteligência Artificial Ética e Estratégia Digital</strong>. Existimos para integrar inteligência humana, tecnologia, estratégia e ética a serviço de pequenos negócios.</p>
+    </div>
+
+    <section class="block">
+      <div class="split">
+        <div class="card">
+          <h3>Nossa essência</h3>
+          <p>“Ethos” é caráter. “Zênite” é o ponto mais alto. A Ethos Zênite representa a integração entre o julgamento humano — que conhece o cliente, o contexto e os valores do negócio — e a capacidade da tecnologia de organizar, repetir e analisar em escala.</p>
+          <p class="mt">Não somos uma agência genérica de marketing e não vendemos “frases sobre IA”. Construímos soluções administrativas e digitais que resolvem problemas concretos: caixa desorganizado, contas vencendo sem aviso, processos dependentes de memória e decisões tomadas no escuro.</p>
+        </div>
+        <div class="card">
+          <h3>Personalidade da marca</h3>
+          <div class="pill-row">
+            <span class="pill">Inteligente</span><span class="pill">Estratégica</span><span class="pill">Sofisticada</span><span class="pill">Visionária</span><span class="pill">Tecnológica</span><span class="pill">Ética</span><span class="pill">Confiável</span><span class="pill">Contemporânea</span>
+          </div>
+          <p class="mt">Autoridade sem arrogância. Inovação sem promessas exageradas. Não prometemos faturamento, economia ou resultados que não possam ser comprovados — e não publicamos depoimentos, clientes ou certificações que não existam.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head"><h2>Áreas de atuação</h2></div>
+      <div class="grid g3">
+        <div class="card"><h3>IA aplicada aos negócios</h3><p>Aplicações práticas de inteligência artificial em atendimento, conteúdo, organização e análise.</p></div>
+        <div class="card"><h3>Automação administrativa</h3><p>Automação de processos repetitivos de escritório, financeiro operacional e rotina comercial.</p></div>
+        <div class="card"><h3>Gestão e estratégia digital</h3><p>Organização empresarial, estratégia digital e consultoria em transformação digital para pequenos negócios.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head">
+        <h2>Onde a Ethos está agora — com transparência</h2>
+        <p>A Ethos está na fase de fundação do seu ecossistema digital. Preferimos mostrar o estágio real a fingir uma estrutura que ainda não existe:</p>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <span class="status st-open">Em operação</span>
+          <h3 class="mt">Atendimento e primeiro produto</h3>
+          <ul>
+            <li>Site institucional publicado no domínio próprio ethoszenite.com.br — domínio registrado em 09/12/2026, ativo até 09/12/2027.</li>
+            <li>Atendimento comercial ativo pelo WhatsApp (13) 99100-8989.</li>
+            <li>Perfil institucional no Instagram: @ethos.zenite.</li>
+            <li>Zênite Gestão Inteligente em fase piloto de validação.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="status st-dev">Em implantação</span>
+          <h3 class="mt">Estrutura em construção</h3>
+          <ul>
+            <li>E-mail corporativo em implantação: ainda não existe endereço de e-mail oficial ativo da Ethos — qualquer endereço de e-mail da Ethos que você veja por aí não é oficial por enquanto. O canal comercial oficial segue sendo o WhatsApp.</li>
+            <li>Blog e materiais gratuitos em produção (ver páginas Blog e E-books).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="notice mt-lg"><strong>Sequência de trabalho da Ethos:</strong> primeiro validar o problema e conquistar os primeiros clientes com o Zênite Gestão Inteligente; depois, se a demanda justificar, transformar os processos mais usados em aplicação web (Zênite SaaS); por fim, desenvolver agentes e automações como produtos adicionais (Ethos AI). Primeiro provar que alguém paga pela solução — depois investir em software por assinatura.</div>
+    </section>
+  </div>
+</div>
+
+<!-- ==================== SOLUÇÕES ==================== -->
+<div class="page" id="page-solucoes">
+  <div class="wrap">
+    <div class="page-hero">
+      <h1>Soluções e serviços</h1>
+      <p>Serviços de tecnologia e organização para pequenos negócios. Cada conversa começa por um diagnóstico: se a Ethos não for a solução certa para o seu caso, dizemos isso na primeira conversa.</p>
+    </div>
+
+    <section class="block">
+      <div class="grid g2">
+        <div class="card">
+          <span class="status st-pilot">Piloto — sob consulta</span>
+          <h3 class="mt">Zênite Gestão Inteligente</h3>
+          <p><strong>Problema:</strong> caixa, contas a pagar e a receber controlados em papéis, mensagens e memória.</p>
+          <p class="mt"><strong>Solução:</strong> ferramenta de organização administrativa e financeira operacional implantada no seu negócio, com treinamento e acompanhamento definidos.</p>
+          <p class="mt"><strong>Investimento do piloto:</strong> R$ 497 (pagamento único de implantação).</p>
+          <div class="cta-row"><button class="btn btn-primary" data-nav="produtos">Ver termos completos</button></div>
+        </div>
+        <div class="card">
+          <span class="status st-open">Disponível para conversa</span>
+          <h3 class="mt">Consultoria em organização administrativa</h3>
+          <p><strong>Problema:</strong> processos internos dependentes de uma pessoa só, sem registro nem rotina.</p>
+          <p class="mt"><strong>Solução:</strong> mapeamento da rotina administrativa, definição de categorias, responsáveis e cadências de controle.</p>
+          <p class="mt"><strong>Formato e preço:</strong> definidos após o diagnóstico, em proposta escrita.</p>
+          <div class="cta-row"><a class="btn btn-ghost" href="https://wa.me/5513991008989?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20consultoria%20em%20organiza%C3%A7%C3%A3o%20administrativa." target="_blank" rel="noopener">Pedir diagnóstico no WhatsApp</a></div>
+        </div>
+        <div class="card">
+          <span class="status st-open">Disponível para conversa</span>
+          <h3 class="mt">IA aplicada a pequenas empresas</h3>
+          <p><strong>Problema:</strong> vontade de usar IA, mas sem saber onde ela ajuda de verdade — e com medo de errar com clientes e dados.</p>
+          <p class="mt"><strong>Solução:</strong> identificação dos usos viáveis de IA no seu negócio, orientação de ferramentas e implantação assistida com supervisão humana.</p>
+          <div class="cta-row"><button class="btn btn-ghost" data-nav="ia">Ver página de IA</button><a class="btn btn-ghost" href="https://wa.me/5513991008989?text=Ol%C3%A1!%20Quero%20entender%20como%20usar%20IA%20no%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Conversar no WhatsApp</a></div>
+        </div>
+        <div class="card">
+          <span class="status st-open">Disponível para conversa</span>
+          <h3 class="mt">Automação de processos</h3>
+          <p><strong>Problema:</strong> tarefas repetitivas consumindo horas da semana — lançamentos, lembretes, cadastros, conferências.</p>
+          <p class="mt"><strong>Solução:</strong> desenho e implantação de automações proporcionais ao tamanho do negócio, começando pelo processo que mais se repete.</p>
+          <div class="cta-row"><button class="btn btn-ghost" data-nav="automacao">Ver página de automação</button><a class="btn btn-ghost" href="https://wa.me/5513991008989?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20automa%C3%A7%C3%A3o%20de%20processos." target="_blank" rel="noopener">Conversar no WhatsApp</a></div>
+        </div>
+        <div class="card">
+          <span class="status st-open">Disponível para conversa</span>
+          <h3 class="mt">Estratégia digital</h3>
+          <p><strong>Problema:</strong> presença digital sem direção — perfil parado, informações desencontradas, nenhum caminho claro até o contato.</p>
+          <p class="mt"><strong>Solução:</strong> organização da presença digital (perfil, canais, mensagens e rotina de conteúdo) com identidade consistente.</p>
+          <div class="cta-row"><a class="btn btn-ghost" href="https://wa.me/5513991008989?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20estrat%C3%A9gia%20digital." target="_blank" rel="noopener">Conversar no WhatsApp</a></div>
+        </div>
+        <div class="card">
+          <span class="status st-dev">Em estruturação</span>
+          <h3 class="mt">Produtos digitais e materiais educativos</h3>
+          <p>E-books, guias e checklists sobre IA, automação e gestão estão em produção. Nenhum material está disponível para download ainda — a página de e-books mostra o status real de cada um.</p>
+          <div class="cta-row"><button class="btn btn-ghost" data-nav="ebooks">Ver materiais e status</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head"><h2>Perguntas frequentes</h2></div>
+      <details class="faq"><summary>A Ethos atende quais tipos de negócio?</summary><div class="faq-body">Pequenos negócios, MEIs e profissionais autônomos que ainda fazem controles administrativos de forma manual ou dispersa. O diagnóstico inicial serve justamente para confirmar se faz sentido para o seu caso.</div></details>
+      <details class="faq"><summary>Vocês prometem aumento de faturamento?</summary><div class="faq-body">Não. Não prometemos faturamento, economia ou qualquer resultado garantido. Organização e automação reduzem retrabalho e melhoram a visibilidade do negócio — o resultado comercial depende de muitos fatores que não controlamos.</div></details>
+      <details class="faq"><summary>Como é feito o pagamento?</summary><div class="faq-body">No piloto do Zênite Gestão Inteligente: 50% na contratação e 50% na entrega, por Pix ou transferência bancária. Os dados de pagamento são compartilhados apenas em contato direto com a Ethos — nunca nesta página.</div></details>
+      <details class="faq"><summary>Preciso trocar as ferramentas que já uso?</summary><div class="faq-body">Não necessariamente. A proposta é organizar e automatizar a partir da sua realidade. No diagnóstico, avaliamos o que você já usa e o que vale manter.</div></details>
+    </section>
+  </div>
+</div>
+
+<!-- ==================== IA ==================== -->
+<div class="page" id="page-ia">
+  <div class="wrap">
+    <div class="page-hero">
+      <h1>Inteligência Artificial</h1>
+      <p>IA, para a Ethos, é ferramenta de trabalho — não enfeite. Aplicamos inteligência artificial onde ela resolve uma tarefa concreta, com supervisão humana e respeito aos dados do seu negócio e dos seus clientes.</p>
+    </div>
+    <section class="block">
+      <div class="sec-head"><h2>Onde a IA ajuda um pequeno negócio, de verdade</h2></div>
+      <div class="grid g2">
+        <div class="card"><h3>Apoio ao atendimento</h3><p>Rascunhos de respostas, organização de perguntas frequentes e triagem de mensagens — com revisão humana antes de qualquer envio ao cliente.</p></div>
+        <div class="card"><h3>Organização de informações</h3><p>Classificação de documentos, resumo de textos longos, transformação de anotações soltas em listas e rotinas acionáveis.</p></div>
+        <div class="card"><h3>Conteúdo e comunicação</h3><p>Apoio na produção de textos, legendas e comunicados a partir das informações reais do seu negócio — sem inventar clientes, resultados ou depoimentos.</p></div>
+        <div class="card"><h3>Análise e decisão</h3><p>Leitura de relatórios e controles para destacar padrões: vencimentos próximos, categorias que mais pesam, períodos de maior movimento.</p></div>
+      </div>
+    </section>
+    <section class="block">
+      <div class="sec-head"><h2>Nossos princípios de IA ética</h2></div>
+      <div class="grid g3">
+        <div class="card"><h3>Humano no comando</h3><p>A IA sugere; a pessoa decide. Nenhuma automação da Ethos envia mensagens, cobra clientes ou altera dados sem revisão quando há impacto externo.</p></div>
+        <div class="card"><h3>Privacidade e LGPD</h3><p>Dados pessoais só entram em ferramentas com finalidade clara. Não usamos informações de clientes para fins que eles não autorizaram.</p></div>
+        <div class="card"><h3>Transparência</h3><p>Quando um conteúdo ou atendimento usa IA, isso pode e deve ser dito. Confiança não se constrói escondendo o processo.</p></div>
+      </div>
+      <div class="notice mt-lg"><strong>O que não fazemos:</strong> não prometemos que IA “substitui funcionários”, não vendemos automações que ninguém testou e não afirmamos integração com ferramentas que ainda não foram verificadas no seu ambiente.</div>
+      <div class="cta-row mt-lg">
+        <a class="btn btn-primary" href="https://wa.me/5513991008989?text=Ol%C3%A1!%20Quero%20entender%20como%20usar%20IA%20no%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Conversar sobre IA no meu negócio</a>
+        <button class="btn btn-ghost" data-goto-post="post-ia-comecar">Ler: IA para pequenos negócios</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ==================== AUTOMAÇÃO ==================== -->
+<div class="page" id="page-automacao">
+  <div class="wrap">
+    <div class="page-hero">
+      <h1>Automação empresarial</h1>
+      <p>Automação boa é a que some da sua frente: a tarefa repetitiva acontece, e você só aparece quando há uma decisão a tomar. Começamos pequeno, pelo processo que mais se repete — e medimos antes de ampliar.</p>
+    </div>
+    <section class="block">
+      <div class="sec-head"><h2>Processos que costumam valer automação</h2></div>
+      <div class="grid g3">
+        <div class="card"><h3>Contas e vencimentos</h3><p>Registro de contas a pagar e a receber com visão de vencimentos dos próximos 7 dias, para nada vencer “de surpresa”.</p></div>
+        <div class="card"><h3>Lembretes e acompanhamentos</h3><p>Avisos programados de prazos, retornos e pendências — para a rotina não depender da memória de ninguém.</p></div>
+        <div class="card"><h3>Cadastros e conferências</h3><p>Padronização de cadastros de clientes, produtos e categorias, com conferências que apontam o que está inconsistente.</p></div>
+        <div class="card"><h3>Relatórios recorrentes</h3><p>Resumos periódicos do caixa e das contas, gerados a partir dos lançamentos que você já faz.</p></div>
+        <div class="card"><h3>Rotinas comerciais</h3><p>Organização de contatos, propostas e retornos comerciais em um fluxo visível, sem depender de conversas perdidas.</p></div>
+        <div class="card"><h3>Documentos e modelos</h3><p>Modelos padronizados de propostas, recibos e comunicados, preenchidos com os dados reais de cada atendimento.</p></div>
+      </div>
+    </section>
+    <section class="block">
+      <div class="split">
+        <div class="card">
+          <h3>Como implantamos</h3>
+          <div class="steps">
+            <div class="step"><span class="n">1</span><div><h3>Mapear</h3><p>Listamos as tarefas repetitivas e o tempo que cada uma consome.</p></div></div>
+            <div class="step"><span class="n">2</span><div><h3>Priorizar</h3><p>Escolhemos uma — a mais frequente e mais simples de padronizar.</p></div></div>
+            <div class="step"><span class="n">3</span><div><h3>Padronizar antes de automatizar</h3><p>Processo confuso automatizado só produz confusão mais rápido. Primeiro organizamos; depois automatizamos.</p></div></div>
+            <div class="step"><span class="n">4</span><div><h3>Testar e treinar</h3><p>A automação é testada com casos reais do negócio e quem usa é treinado.</p></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <h3>Limites honestos</h3>
+            <ul>
+              <li>Nem tudo deve ser automatizado: tarefas raras ou que exigem julgamento ficam com pessoas.</li>
+              <li>Automação não corrige dado errado na origem — por isso o cadastro padronizado vem antes.</li>
+              <li>Ferramentas gratuitas têm limites; quando um limite importa, ele é explicado antes, não depois.</li>
+            </ul>
+          </div>
+          <div class="cta-row mt">
+            <a class="btn btn-primary" href="https://wa.me/5513991008989?text=Ol%C3%A1!%20Quero%20mapear%20o%20que%20d%C3%A1%20para%20automatizar%20no%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Mapear minha automação</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ==================== PRODUTOS ==================== -->
+<div class="page" id="page-produtos">
+  <div class="wrap">
+    <div class="page-hero">
+      <h1>Produtos digitais</h1>
+      <p>Produtos próprios da Ethos, em estágios reais de desenvolvimento. Nada nesta página está à venda com compra imediata: o produto inicial está em piloto de validação, e os demais são roteiro — sem data prometida.</p>
+    </div>
+
+    <section class="block">
+      <div class="card" style="padding:30px">
+        <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start">
+          <div>
+            <span class="status st-pilot">Piloto — em validação · venda pública ainda não aberta</span>
+            <h2 style="font-size:1.5rem;margin-top:12px">Zênite Gestão Inteligente</h2>
+            <p style="color:var(--ink2);max-width:620px;margin-top:8px">Ferramenta de organização administrativa e financeira operacional para pequenos negócios que ainda fazem controles manualmente: caixa, contas e decisões em um só lugar.</p>
+          </div>
+          <div style="text-align:right">
+            <div class="price">R$ 497 <small>/ implantação piloto</small></div>
+            <p style="font-size:.85rem;color:var(--ink2)">50% na contratação · 50% na entrega<br />Pix ou transferência bancária<br />(dados somente por contato)</p>
+          </div>
+        </div>
+
+        <div class="grid g2 mt-lg">
+          <div>
+            <h3 style="font-size:1rem;margin-bottom:8px">O que a ferramenta organiza</h3>
+            <ul style="color:var(--ink2);font-size:.95rem;padding-left:18px;margin:0">
+              <li>Lançamentos de caixa com saldo acumulado e saldo do mês.</li>
+              <li>Contas a pagar e a receber com status (pendente, atrasado, pago/recebido).</li>
+              <li>Visão de vencimentos dos próximos 7 dias (pendentes e atrasados).</li>
+              <li>Categorias personalizadas do seu negócio.</li>
+              <li>Demonstração funcional para conhecer antes de contratar.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="font-size:1rem;margin-bottom:8px">Para quem é</h3>
+            <ul style="color:var(--ink2);font-size:.95rem;padding-left:18px;margin:0">
+              <li>Pequenos negócios, MEIs e autônomos com controles manuais.</li>
+              <li>Quem quer enxergar a semana e o mês sem depender de memória.</li>
+              <li>Quem topa participar de um piloto: retorno sobre o uso faz parte do processo.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="font-size:1rem;margin:26px 0 6px">Termos do piloto (aprovados e vigentes)</h3>
+        <div style="overflow-x:auto">
+        <table class="terms">
+          <tr><th>Preço</th><td>R$ 497, pagamento único de implantação do piloto.</td></tr>
+          <tr><th>Pagamento</th><td>50% na contratação e 50% na entrega. Pix ou transferência bancária — dados compartilhados apenas por contato direto.</td></tr>
+          <tr><th>Prazo de implantação</th><td>Até 7 dias úteis, contados do recebimento completo de todas as informações necessárias.</td></tr>
+          <tr><th>Cadastro inicial incluído</th><td>Até 20 categorias, 30 contas a pagar, 30 contas a receber e 1 saldo de abertura.</td></tr>
+          <tr><th>Treinamento</th><td>1 sessão de até 1 hora, para até 2 pessoas.</td></tr>
+          <tr><th>Acompanhamento</th><td>7 dias corridos após a entrega (AMA — Acompanhamento, Mensuração e Ajustes), pelo WhatsApp, em dias úteis das 9h às 18h: 1 solicitação por dia, resposta em até 1 dia útil, para dúvidas de uso e orientação operacional. O prazo corre mesmo sem participação do cliente e encerra no 7º dia.</td></tr>
+          <tr><th>Ajustes</th><td>1 rodada de ajustes dentro do escopo contratado, a partir de lista única enviada até o 5º dia do acompanhamento. Novas funcionalidades e reconstrução não estão incluídas.</td></tr>
+          <tr><th>Fora do piloto</th><td>Suporte mensal contínuo (R$ 97/mês) não faz parte desta oferta e só existe mediante contratação separada.</td></tr>
+        </table>
+        </div>
+
+        <div class="notice mt-lg"><strong>Status real:</strong> o Zênite Gestão Inteligente passou por auditorias técnicas e comerciais e está em rodada final de validação. Por isso, <strong>não há compra imediata</strong>: as implantações do piloto são liberadas sob consulta, uma a uma. Se tiver interesse, chame no WhatsApp e contamos em que ponto a validação está.</div>
+
+        <div class="cta-row">
+          <a class="btn btn-wa" href="https://wa.me/5513991008989?text=Ol%C3%A1!%20Tenho%20interesse%20no%20piloto%20do%20Z%C3%AAnite%20Gest%C3%A3o%20Inteligente%20(R%24%20497).%20Pode%20me%20contar%20o%20status%20da%20valida%C3%A7%C3%A3o%3F" target="_blank" rel="noopener">Consultar o piloto no WhatsApp</a>
+          <button class="btn" disabled aria-disabled="true">Compra online — ainda não disponível</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head"><h2>No roteiro — ainda não são produtos</h2><p>Estas frentes fazem parte do plano da Ethos, nesta ordem. Nenhuma está disponível, nenhuma tem preço ou data.</p></div>
+      <div class="grid g3">
+        <div class="card"><span class="status st-dev">Roteiro — etapa 2</span><h3 class="mt">Zênite SaaS</h3><p>Transformar os processos mais usados do Zênite em aplicação web por assinatura — somente se a demanda do piloto justificar.</p></div>
+        <div class="card"><span class="status st-dev">Roteiro — etapa 3</span><h3 class="mt">Ethos AI</h3><p>Agentes inteligentes e automações com IA como produtos ou módulos adicionais, depois da validação das etapas anteriores.</p></div>
+        <div class="card"><span class="status st-dev">Em avaliação</span><h3 class="mt">Zênite CRM · Zênite Flow · Ethos Academy</h3><p>Ideias avaliadas para o futuro (relacionamento com clientes, fluxos de trabalho e educação digital). Sem desenvolvimento iniciado.</p></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ==================== BLOG ==================== -->
+<div class="page" id="page-blog">
+  <div class="wrap">
+    <div class="page-hero">
+      <h1>Blog Ethos</h1>
+      <p>Artigos sobre inteligência artificial, automação, gestão inteligente e estratégia — escritos a partir da prática com pequenos negócios. Sem pesquisas, estatísticas ou referências inventadas: quando um número não é nosso, ele não aparece.</p>
+    </div>
+    <div class="pill-row" role="group" aria-label="Filtrar por categoria">
+      <button class="pill" data-filter="all" style="cursor:pointer">Todas as categorias</button>
+      <button class="pill" data-filter="ia" style="cursor:pointer">Inteligência Artificial</button>
+      <button class="pill" data-filter="gestao" style="cursor:pointer">Gestão Inteligente</button>
+      <button class="pill" data-filter="automacao" style="cursor:pointer">Automação e Tecnologia</button>
+      <button class="pill" data-filter="estrategia" style="cursor:pointer">Estratégia Empresarial</button>
+    </div>
+
+    <section class="block" style="display:grid;gap:20px">
+      <article class="post" id="post-ia-comecar" data-cat="ia">
+        <p class="cat">Inteligência Artificial</p>
+        <h3>IA para pequenos negócios: por onde começar sem gastar nada</h3>
+        <p class="post-meta"><span>Leitura de 4 min</span><span>·</span><span>Conteúdo educativo</span></p>
+        <p style="color:var(--ink2)">A pergunta certa não é “qual IA eu compro?”, e sim “qual tarefa chata ela faria por mim esta semana?”. Começar pela tarefa — e não pela ferramenta — é o que separa teste útil de frustração cara.</p>
+        <button class="btn btn-ghost mt" data-read="post-ia-comecar">Ler artigo completo</button>
+        <div class="post-full">
+          <h4>1. Escolha uma tarefa de texto, frequente e de baixo risco</h4>
+          <p>Os melhores primeiros testes de IA em um negócio pequeno são tarefas de texto que se repetem: rascunhar respostas para perguntas frequentes, resumir um documento longo, transformar anotações de uma conversa em uma lista de pendências, revisar a ortografia de um comunicado. São tarefas em que um erro é fácil de ver e corrigir na revisão — e revisão é parte do método, não um detalhe.</p>
+          <h4>2. Use a versão gratuita e um caso real</h4>
+          <p>Ferramentas de IA com plano gratuito bastam para validar. Pegue um caso real da semana (com dados pessoais removidos), peça a tarefa com contexto — quem é o público, qual o tom, o que não pode faltar — e compare o resultado com o que você faria manualmente. Se não economizar tempo nem melhorar o texto, aquele uso não é para você, e tudo bem.</p>
+          <h4>3. Crie seu modelo, não dependa da sorte</h4>
+          <p>Quando um pedido funciona, salve o texto desse pedido. Na terceira ou quarta vez, você tem um modelo: a IA passa a trabalhar do seu jeito, e o tempo de revisão cai. É esse acúmulo — e não a ferramenta da moda — que vira produtividade.</p>
+          <h4>4. O que não delegar</h4>
+          <ul>
+            <li>Respostas finais a clientes em situações sensíveis (reclamações, cobranças, saúde, dinheiro).</li>
+            <li>Decisões com os números do negócio sem conferência humana.</li>
+            <li>Qualquer uso com dados pessoais de clientes sem finalidade clara — a LGPD vale para negócio pequeno também.</li>
+          </ul>
+          <p><strong>Conclusão:</strong> IA boa para pequeno negócio é a que entra numa tarefa específica, com revisão humana e custo zero até provar valor. Se quiser ajuda para escolher a sua primeira tarefa, o diagnóstico da Ethos começa exatamente por aí.</p>
+          <p><a class="btn btn-primary" href="https://wa.me/5513991008989?text=Ol%C3%A1!%20Li%20o%20artigo%20sobre%20come%C3%A7ar%20com%20IA%20e%20quero%20um%20diagn%C3%B3stico." target="_blank" rel="noopener">Pedir diagnóstico no WhatsApp</a></p>
+        </div>
+      </article>
+
+      <article class="post" id="post-contas" data-cat="gestao">
+        <p class="cat">Gestão Inteligente</p>
+        <h3>Contas a pagar e a receber: o problema não é a planilha, é a visão</h3>
+        <p class="post-meta"><span>Leitura de 4 min</span><span>·</span><span>Conteúdo educativo</span></p>
+        <p style="color:var(--ink2)">Muito negócio pequeno “anota tudo” e mesmo assim é surpreendido por um boleto. O problema raramente é falta de registro: é falta de uma visão curta — o que vence nos próximos 7 dias.</p>
+        <button class="btn btn-ghost mt" data-read="post-contas">Ler artigo completo</button>
+        <div class="post-full">
+          <h4>Anotar não é enxergar</h4>
+          <p>Uma lista completa de contas, ordenada por lançamento, responde “o que eu já registrei?”. Ela não responde a pergunta que evita o sufoco: “o que vence esta semana, quanto soma, e o caixa cobre?”. Quando a resposta exige abrir a lista, procurar datas e somar de cabeça, ela simplesmente não é feita — e a conta vence.</p>
+          <h4>A visão de 7 dias</h4>
+          <p>A correção é simples de descrever e transformadora de manter: uma lista automática, sempre atualizada, com as contas <strong>pendentes e atrasadas</strong> que vencem nos próximos 7 dias, separadas entre a pagar e a receber, com totais. É a visão que o Zênite Gestão Inteligente coloca na frente do usuário — não escondida num relatório.</p>
+          <h4>Três hábitos que sustentam a visão</h4>
+          <ul>
+            <li><strong>Lançar no dia:</strong> conta que entra amanhã na planilha é conta que some da visão de hoje.</li>
+            <li><strong>Dar baixa no dia:</strong> pago e recebido precisam mudar de status, senão a lista vira ruído.</li>
+            <li><strong>Olhar toda segunda:</strong> cinco minutos com a visão de 7 dias e o saldo do mês valem mais que uma tarde de “organização” no fim do mês.</li>
+          </ul>
+          <p><strong>Conclusão:</strong> organização financeira operacional não é contabilidade — é visibilidade. Quem enxerga a semana decide antes; quem só anota, reage depois.</p>
+          <p><button class="btn btn-primary" data-nav="produtos">Conhecer o Zênite Gestão Inteligente</button></p>
+        </div>
+      </article>
+
+      <article class="post" id="post-automacao" data-cat="automacao">
+        <p class="cat">Automação e Tecnologia</p>
+        <h3>Automatizar não é trocar tudo: comece pelo processo que mais se repete</h3>
+        <p class="post-meta"><span>Leitura de 3 min</span><span>·</span><span>Conteúdo educativo</span></p>
+        <p style="color:var(--ink2)">O erro clássico da automação é começar pelo processo mais importante. O acerto é começar pelo mais repetitivo — e padronizar antes de automatizar.</p>
+        <button class="btn btn-ghost mt" data-read="post-automacao">Ler artigo completo</button>
+        <div class="post-full">
+          <h4>Frequência vence importância</h4>
+          <p>Um processo feito 30 vezes por mês, mesmo que simples, consome mais tempo acumulado do que o processo “crítico” feito duas vezes. E processos frequentes têm outra vantagem: geram teste rápido. Em uma semana, você sabe se a automação funciona.</p>
+          <h4>Padronizar antes de automatizar</h4>
+          <p>Automação acelera o processo que existe — inclusive o confuso. Se cada lançamento é feito de um jeito, a automação só produz bagunça em velocidade maior. A sequência correta é: escrever o passo a passo, fixar categorias e responsáveis, rodar manualmente por alguns dias e só então automatizar.</p>
+          <h4>Um primeiro processo típico</h4>
+          <ul>
+            <li>Lembrete de vencimentos da semana, gerado a partir das contas registradas.</li>
+            <li>Resumo de caixa ao fim do dia, a partir dos lançamentos.</li>
+            <li>Conferência de cadastros incompletos (cliente sem telefone, conta sem categoria).</li>
+          </ul>
+          <p><strong>Conclusão:</strong> automação é um projeto de organização com tecnologia no final — não o contrário. Comece pequeno, prove valor, amplie.</p>
+          <p><button class="btn btn-primary" data-nav="automacao">Ver a página de automação</button></p>
+        </div>
+      </article>
+
+      <article class="post" id="post-estrategia" data-cat="estrategia">
+        <p class="cat">Estratégia Empresarial</p>
+        <h3>Presença digital que converte: perfil, caminho e contato</h3>
+        <p class="post-meta"><span>Leitura de 3 min</span><span>·</span><span>Conteúdo educativo</span></p>
+        <p style="color:var(--ink2)">Um perfil bonito sem caminho até o contato é uma vitrine com a porta trancada. Três verificações simples resolvem a maior parte dos casos.</p>
+        <button class="btn btn-ghost mt" data-read="post-estrategia">Ler artigo completo</button>
+        <div class="post-full">
+          <h4>1. Em 5 segundos, dá para saber o que você faz?</h4>
+          <p>Nome, bio e foto precisam responder: o que a empresa faz, para quem, e qual problema resolve. Se a resposta exige rolar o feed, a maioria dos visitantes desiste antes.</p>
+          <h4>2. Existe um único caminho claro até o contato?</h4>
+          <p>Um link, um destino: a conversa. Links múltiplos e genéricos dispersam; um link direto para o WhatsApp comercial concentra. E o número exibido precisa ser o número certo — informação desencontrada custa o contato.</p>
+          <h4>3. O conteúdo prova ou só afirma?</h4>
+          <p>Mostrar o trabalho — processo, bastidor, demonstração — constrói mais autoridade que frases sobre o próprio tema. Sem inventar clientes ou resultados: o processo real, bem mostrado, já é a prova disponível.</p>
+          <p><strong>Conclusão:</strong> autoridade digital é clareza repetida com consistência. Perfil claro, caminho único, conteúdo que mostra — nessa ordem.</p>
+          <p><a class="btn btn-primary" href="https://wa.me/5513991008989?text=Ol%C3%A1!%20Quero%20revisar%20a%20presen%C3%A7a%20digital%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Revisar minha presença digital</a></p>
+        </div>
+      </article>
+
+      <p class="form-note" id="blog-empty" style="display:none">Nenhum artigo nesta categoria por enquanto. As próximas publicações seguem o calendário editorial da Ethos.</p>
+    </section>
+  </div>
+</div>
+
+<!-- ==================== E-BOOKS ==================== -->
+<div class="page" id="page-ebooks">
+  <div class="wrap">
+    <div class="page-hero">
+      <h1>E-books e materiais gratuitos</h1>
+      <p>Linha editorial da Ethos em produção. Nenhum material está disponível para download ainda — cada cartão mostra o status real, e o botão avisa quando ele ficar pronto. Nada de botão de download que não entrega arquivo.</p>
+    </div>
+    <section class="block">
+      <div class="grid g3">
+        <div class="card">
+          <span class="status st-dev">Em produção</span>
+          <h3 class="mt">IA prática para pequenos negócios</h3>
+          <p>Guia introdutório: onde a IA ajuda, onde ela atrapalha, primeiros usos gratuitos com revisão humana e cuidados com dados de clientes.</p>
+          <ul><li>Formato previsto: PDF gratuito</li><li>Status: conteúdo em elaboração</li></ul>
+          <div class="cta-row"><button class="btn" disabled aria-disabled="true">Download — ainda não disponível</button></div>
+          <p class="mt"><a class="btn btn-ghost" href="https://wa.me/5513991008989?text=Ol%C3%A1!%20Quero%20ser%20avisado%20quando%20o%20e-book%20IA%20pr%C3%A1tica%20para%20pequenos%20neg%C3%B3cios%20ficar%20pronto." target="_blank" rel="noopener">Avise-me pelo WhatsApp</a></p>
+        </div>
+        <div class="card">
+          <span class="status st-dev">Em produção</span>
+          <h3 class="mt">Checklist: caixa e contas sob controle</h3>
+          <p>Checklist operacional de organização do caixa: lançamentos, baixas, visão de 7 dias e a revisão semanal de cinco minutos.</p>
+          <ul><li>Formato previsto: PDF gratuito</li><li>Status: conteúdo em elaboração</li></ul>
+          <div class="cta-row"><button class="btn" disabled aria-disabled="true">Download — ainda não disponível</button></div>
+          <p class="mt"><a class="btn btn-ghost" href="https://wa.me/5513991008989?text=Ol%C3%A1!%20Quero%20ser%20avisado%20quando%20o%20checklist%20de%20caixa%20e%20contas%20ficar%20pronto." target="_blank" rel="noopener">Avise-me pelo WhatsApp</a></p>
+        </div>
+        <div class="card">
+          <span class="status st-dev">Em produção</span>
+          <h3 class="mt">Automação administrativa sem complicação</h3>
+          <p>Guia para mapear processos repetitivos, padronizar antes de automatizar e escolher a primeira automação do negócio.</p>
+          <ul><li>Formato previsto: PDF gratuito</li><li>Status: conteúdo em elaboração</li></ul>
+          <div class="cta-row"><button class="btn" disabled aria-disabled="true">Download — ainda não disponível</button></div>
+          <p class="mt"><a class="btn btn-ghost" href="https://wa.me/5513991008989?text=Ol%C3%A1!%20Quero%20ser%20avisado%20quando%20o%20guia%20de%20automa%C3%A7%C3%A3o%20administrativa%20ficar%20pronto." target="_blank" rel="noopener">Avise-me pelo WhatsApp</a></p>
+        </div>
+      </div>
+      <div class="notice mt-lg"><strong>Newsletter:</strong> a Ethos ainda não tem newsletter nem captura de e-mails ativa — o e-mail corporativo está em implantação. Por enquanto, avisos de materiais novos são feitos pelo Instagram <a href="https://www.instagram.com/ethos.zenite" target="_blank" rel="noopener">@ethos.zenite</a> e pelo WhatsApp comercial.</div>
+    </section>
+  </div>
+</div>
+
+<!-- ==================== CONTATO ==================== -->
+<div class="page" id="page-contato">
+  <div class="wrap">
+    <div class="page-hero">
+      <h1>Contato</h1>
+      <p>O canal comercial oficial da Ethos é o WhatsApp. Este site está publicado no domínio próprio, ethoszenite.com.br. O e-mail corporativo continua em implantação — por enquanto, não existe endereço de e-mail oficial ativo da Ethos.</p>
+    </div>
+    <section class="block">
+      <div class="split">
+        <div style="display:grid;gap:18px">
+          <div class="card">
+            <span class="status st-open">Canal oficial</span>
+            <h3 class="mt">WhatsApp comercial</h3>
+            <p style="font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;color:var(--ink)">(13) 99100-8989</p>
+            <p>Atendimento em dias úteis, das 9h às 18h. Retornamos as mensagens recebidas fora desse horário no próximo dia útil.</p>
+            <div class="cta-row">
+              <a class="btn btn-wa" href="https://wa.me/5513991008989?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ethos%20Z%C3%AAnite." target="_blank" rel="noopener">Abrir conversa</a>
+              <button class="btn btn-ghost" id="copy-phone">Copiar número</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Instagram</h3>
+            <p>Conteúdo, bastidores e avisos de materiais novos.</p>
+            <div class="cta-row"><a class="btn btn-ghost" href="https://www.instagram.com/ethos.zenite" target="_blank" rel="noopener">@ethos.zenite — abrir perfil</a></div>
+          </div>
+          <div class="card">
+            <h3>Pagamento</h3>
+            <p>Pix e dados bancários são compartilhados <strong>somente por contato direto</strong>, no momento da contratação. Nenhum dado de pagamento é publicado nesta página.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Envie sua mensagem</h3>
+          <p style="color:var(--ink2);font-size:.93rem;margin:6px 0 16px">Este site não tem servidor de formulários. Ao enviar, montamos a mensagem e abrimos o seu WhatsApp com ela pronta — nada é enviado sem você confirmar no aplicativo.</p>
+          <form class="contact" id="contact-form">
+            <label class="f">Seu nome
+              <input type="text" id="cf-name" required autocomplete="name" placeholder="Como podemos te chamar?" />
+            </label>
+            <label class="f">Assunto
+              <select id="cf-topic">
+                <option>Zênite Gestão Inteligente (piloto)</option>
+                <option>Consultoria em organização administrativa</option>
+                <option>IA aplicada ao meu negócio</option>
+                <option>Automação de processos</option>
+                <option>Estratégia digital</option>
+                <option>Materiais e e-books</option>
+                <option>Outro assunto</option>
+              </select>
+            </label>
+            <label class="f">Mensagem
+              <textarea id="cf-msg" required placeholder="Conte, em poucas linhas, o que você precisa organizar ou automatizar."></textarea>
+            </label>
+            <button class="btn btn-wa" type="submit">Enviar pelo WhatsApp</button>
+            <p class="form-note">Ao enviar, você será direcionado ao WhatsApp da Ethos — (13) 99100-8989 — com a mensagem preenchida.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ==================== PRIVACIDADE ==================== -->
+<div class="page" id="page-privacidade">
+  <div class="wrap legal">
+    <div class="page-hero">
+      <h1>Política de Privacidade</h1>
+      <p>Política vigente para o site institucional da Ethos Zênite Integration, publicado em ethoszenite.com.br, redigida para o estágio atual da empresa.</p>
+    </div>
+    <section class="block">
+      <h2>1. Quem somos</h2>
+      <p>A Ethos Zênite Integration (“Ethos”) é uma empresa de tecnologia em estruturação, dedicada a inteligência artificial ética, automação empresarial e gestão inteligente para pequenos negócios. Seu site institucional está publicado em ethoszenite.com.br. O canal comercial oficial, neste momento, é o WhatsApp comercial (13) 99100-8989; o e-mail corporativo está em implantação e ainda não há endereço de e-mail oficial ativo.</p>
+      <h2>2. Quais dados tratamos</h2>
+      <p>Neste site, não há cadastro, login nem coleta automática de dados pessoais além dos registros técnicos padrão do navegador e da hospedagem. Os dados que tratamos são os que você nos envia voluntariamente ao entrar em contato:</p>
+      <ul>
+        <li>Nome e número de telefone, quando você conversa conosco pelo WhatsApp.</li>
+        <li>Conteúdo das mensagens e informações sobre o seu negócio que você compartilhar para diagnóstico, proposta ou implantação.</li>
+        <li>Em implantações do Zênite Gestão Inteligente, os dados operacionais que você nos fornecer para cadastro inicial (categorias, contas e saldo de abertura), tratados apenas para executar o serviço contratado.</li>
+      </ul>
+      <h2>3. Para que usamos</h2>
+      <p>Usamos os dados exclusivamente para: responder ao seu contato; elaborar diagnósticos e propostas; executar os serviços contratados; e cumprir obrigações legais. Não vendemos dados pessoais e não os usamos para publicidade de terceiros.</p>
+      <h2>4. Compartilhamento</h2>
+      <p>Não compartilhamos seus dados com terceiros, exceto quando necessário à execução do serviço (por exemplo, a plataforma de mensagens usada na conversa) ou por obrigação legal.</p>
+      <h2>5. Seus direitos (LGPD)</h2>
+      <p>Nos termos da Lei nº 13.709/2018 (LGPD), você pode solicitar, pelo WhatsApp comercial: confirmação e acesso aos seus dados; correção; exclusão; e informações sobre o tratamento. Respondemos às solicitações em prazo razoável, em dias úteis.</p>
+      <h2>6. Segurança e retenção</h2>
+      <p>Adotamos cuidados proporcionais ao nosso porte: acesso restrito às informações de clientes, senhas individuais e não compartilhamento de credenciais. Dados de diagnóstico sem contratação são descartados quando deixam de ser necessários; dados de serviços contratados são mantidos pelo período necessário à execução e às obrigações legais.</p>
+      <h2>7. Inteligência artificial</h2>
+      <p>Quando usamos ferramentas de IA no atendimento ou na produção de conteúdo, dados pessoais de clientes não são inseridos sem finalidade clara, e nenhum conteúdo com impacto externo é enviado sem revisão humana.</p>
+      <h2>8. Alterações</h2>
+      <p>Esta política será atualizada quando novos canais (como e-mail corporativo e newsletter) forem ativados. A versão vigente será sempre a exibida nesta página.</p>
+    </section>
+  </div>
+</div>
+
+<!-- ==================== TERMOS ==================== -->
+<div class="page" id="page-termos">
+  <div class="wrap legal">
+    <div class="page-hero">
+      <h1>Termos de Uso</h1>
+      <p>Termos vigentes para o uso do site institucional da Ethos Zênite Integration, publicado em ethoszenite.com.br.</p>
+    </div>
+    <section class="block">
+      <h2>1. Natureza deste site</h2>
+      <p>Este é o site institucional da Ethos Zênite Integration, publicado no domínio próprio ethoszenite.com.br. As informações aqui apresentadas descrevem os serviços, o produto piloto e o estágio real da empresa na data da última revisão desta página.</p>
+      <h2>2. Informações e disponibilidade</h2>
+      <p>Produtos e serviços marcados como “em produção”, “em implantação”, “roteiro” ou “ainda não disponível” não podem ser adquiridos nem baixados por este site. O Zênite Gestão Inteligente está em fase piloto de validação: contratações acontecem apenas sob consulta, pelos termos exibidos na página de Produtos.</p>
+      <h2>3. Sem promessa de resultados</h2>
+      <p>A Ethos não promete faturamento, economia, crescimento ou qualquer resultado garantido a partir de seus serviços e produtos. Conteúdos do blog e dos materiais são educativos e não substituem orientação contábil, jurídica ou financeira profissional.</p>
+      <h2>4. Propriedade intelectual</h2>
+      <p>Textos, identidade visual, símbolo, monograma e materiais deste site pertencem à Ethos Zênite Integration e não podem ser reproduzidos comercialmente sem autorização. Ferramentas e marcas de terceiros citadas pertencem aos seus respectivos titulares.</p>
+      <h2>5. Contratações</h2>
+      <p>Contratações são formalizadas em proposta ou instrumento próprio, com escopo, prazos, valores e condições específicos — que prevalecem sobre descrições gerais deste site. Dados de pagamento (Pix e transferência) são compartilhados apenas por contato direto.</p>
+      <h2>6. Links externos</h2>
+      <p>Este site contém links para serviços de terceiros (WhatsApp e Instagram). A Ethos não é responsável pelas políticas e práticas dessas plataformas.</p>
+      <h2>7. Contato</h2>
+      <p>Dúvidas sobre estes termos: WhatsApp comercial (13) 99100-8989, em dias úteis, das 9h às 18h.</p>
+    </section>
+  </div>
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <h4>Ethos Zênite Integration</h4>
+        <p>Inteligência Artificial Ética e Estratégia Digital.<br />IA e automação para pequenos negócios — caixa, contas e decisões em um só lugar.</p>
+        <p style="margin-top:12px">Site: ethoszenite.com.br<br />WhatsApp comercial: (13) 99100-8989<br />Instagram: @ethos.zenite</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <a href="#" data-nav="sobre">Sobre a Ethos</a>
+        <a href="#" data-nav="solucoes">Soluções e serviços</a>
+        <a href="#" data-nav="ia">Inteligência Artificial</a>
+        <a href="#" data-nav="automacao">Automação empresarial</a>
+        <a href="#" data-nav="produtos">Produtos digitais</a>
+      </div>
+      <div>
+        <h4>Conteúdo e institucional</h4>
+        <a href="#" data-nav="blog">Blog</a>
+        <a href="#" data-nav="ebooks">E-books e materiais gratuitos</a>
+        <a href="#" data-nav="contato">Contato</a>
+        <a href="#" data-nav="privacidade">Política de privacidade</a>
+        <a href="#" data-nav="termos">Termos de uso</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Ethos Zênite Integration — ethoszenite.com.br</span>
+      <span>E-mail corporativo em implantação. Canal comercial oficial: WhatsApp (13) 99100-8989.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var pages = ["inicio","sobre","solucoes","ia","automacao","produtos","blog","ebooks","contato","privacidade","termos"];
+  var nav = document.getElementById("mainnav");
+  var burger = document.getElementById("burger");
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 3400);
+  }
+
+  function showPage(id, postId){
+    if (pages.indexOf(id) === -1) id = "inicio";
+    pages.forEach(function(p){
+      document.getElementById("page-" + p).classList.toggle("active", p === id);
+    });
+    document.querySelectorAll(".navlink").forEach(function(b){
+      if (b.getAttribute("data-nav") === id) b.setAttribute("aria-current","page");
+      else b.removeAttribute("aria-current");
+    });
+    nav.classList.remove("open");
+    burger.setAttribute("aria-expanded","false");
+    if (postId){
+      var art = document.getElementById(postId);
+      if (art){
+        filterPosts(art.getAttribute("data-cat"));
+        var full = art.querySelector(".post-full");
+        var btn = art.querySelector("[data-read]");
+        if (full && !full.classList.contains("open")){ full.classList.add("open"); if (btn) btn.textContent = "Fechar artigo"; }
+        setTimeout(function(){ art.scrollIntoView({behavior:"smooth", block:"start"}); }, 60);
+        return;
+      }
+    }
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  document.querySelectorAll("[data-nav]").forEach(function(el){
+    el.addEventListener("click", function(e){
+      e.preventDefault();
+      showPage(el.getAttribute("data-nav"));
+    });
+  });
+  document.querySelectorAll("[data-goto-post]").forEach(function(el){
+    el.addEventListener("click", function(){
+      showPage("blog", el.getAttribute("data-goto-post"));
+    });
+  });
+
+  burger.addEventListener("click", function(){
+    var open = nav.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  /* Blog: read more */
+  document.querySelectorAll("[data-read]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var art = document.getElementById(btn.getAttribute("data-read"));
+      var full = art.querySelector(".post-full");
+      var open = full.classList.toggle("open");
+      btn.textContent = open ? "Fechar artigo" : "Ler artigo completo";
+    });
+  });
+
+  /* Blog: category filter */
+  function filterPosts(cat){
+    var visible = 0;
+    document.querySelectorAll("article.post").forEach(function(a){
+      var show = (cat === "all" || a.getAttribute("data-cat") === cat);
+      a.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    document.getElementById("blog-empty").style.display = visible ? "none" : "";
+    document.querySelectorAll("[data-filter]").forEach(function(b){
+      var active = b.getAttribute("data-filter") === cat;
+      b.style.background = active ? "var(--bordo)" : "";
+      b.style.color = active ? "#fff" : "";
+      b.style.borderColor = active ? "var(--bordo)" : "";
+    });
+  }
+  document.querySelectorAll("[data-filter]").forEach(function(b){
+    b.addEventListener("click", function(){ filterPosts(b.getAttribute("data-filter")); });
+  });
+  filterPosts("all");
+
+  /* Contact: copy phone */
+  var copyBtn = document.getElementById("copy-phone");
+  if (copyBtn){
+    copyBtn.addEventListener("click", function(){
+      var num = "+55 13 99100-8989";
+      function done(){ toast("Número copiado: (13) 99100-8989"); }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(num).then(done, function(){ toast("WhatsApp da Ethos: (13) 99100-8989"); });
+      } else { toast("WhatsApp da Ethos: (13) 99100-8989"); }
+    });
+  }
+
+  /* Contact form -> WhatsApp (real action, no fake submit) */
+  var form = document.getElementById("contact-form");
+  if (form){
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var name = document.getElementById("cf-name").value.trim();
+      var topic = document.getElementById("cf-topic").value;
+      var msg = document.getElementById("cf-msg").value.trim();
+      if (!name || !msg){ toast("Preencha nome e mensagem para continuar."); return; }
+      var text = "Olá! Sou " + name + ".\nAssunto: " + topic + "\n\n" + msg;
+      window.open("https://wa.me/5513991008989?text=" + encodeURIComponent(text), "_blank", "noopener");
+      toast("Abrindo o WhatsApp com a sua mensagem pronta.");
+    });
+  }
+
+  /* Deep-link via hash, e.g. #produtos or #blog/post-contas */
+  function fromHash(){
+    var h = (location.hash || "").replace("#","");
+    if (!h) { showPage("inicio"); return; }
+    var parts = h.split("/");
+    showPage(parts[0], parts[1] ? "post-" + parts[1] : null);
+  }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>
